@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run an audit · Vault Audit</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="index.html">Vault Audit</a>
+  <nav><a href="audit.html" aria-current="page">Run an audit</a></nav>
+</div></header>
+<main class="tool wrap">
+  <h1 class="page-title">Audit your vault</h1>
+  <p class="lede">Select an unencrypted Bitwarden JSON export. Your file is read in this browser and is not uploaded.</p>
+  <label class="dropzone" for="vaultFile">
+    <strong>Choose your Bitwarden .json export</strong>
+    <input type="file" id="vaultFile" accept=".json,application/json">
+  </label>
+  <div class="actions">
+    <button class="btn" id="runBtn" type="button">Run audit</button>
+    <button class="btn ghost" id="clearBtn" type="button">Clear results</button>
+  </div>
+  <progress id="prog" max="100" value="0" hidden></progress>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+
+  <section id="report" hidden>
+    <div class="dash">
+      <div class="panel score">
+        <svg id="ring" viewBox="0 0 120 120" role="img" aria-label="Vault health score"></svg>
+        <div><p class="headline" id="headline"></p><p class="sub" id="subline"></p></div>
+      </div>
+      <div class="panel"><h2 class="h-sm">What we found</h2><div id="bars"></div></div>
+      <div class="panel"><h2 class="h-sm">Email addresses</h2><div id="emails"></div></div>
+    </div>
+    <h2 class="h-sm" id="fixTitle">Fix these first</h2>
+    <div class="fixes" id="fixes"></div>
+    <details class="all" id="allItems">
+      <summary>Browse all items</summary>
+      <div class="toolbar">
+        <input type="search" id="search" placeholder="Search by name or username" aria-label="Search items">
+        <label><input type="checkbox" id="showSafe"> Show items with no issues</label>
+        <label><input type="checkbox" id="showIgn"> Show ignored</label>
+        <button type="button" class="btn ghost small" id="resetFilter" hidden>Clear filter</button>
+        <button type="button" class="btn ghost small" id="exportBtn">Export report (CSV, no passwords)</button>
+      </div>
+      <p class="tip" id="emailBanner" hidden></p>
+      <ol class="list" id="results"></ol>
+      <p><button class="btn ghost" id="moreBtn" type="button" hidden>Show more</button></p>
+    </details>
+  </section>
+  <div class="notice">“Clear results” removes what is shown on this page. It does not delete the export from your computer, so delete that file yourself.</div>
+</main>
+<footer class="site"><div class="wrap">Only hash prefixes of passwords are sent to the HIBP range API. The list of breached sites is downloaded, not uploaded.</div></footer>
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

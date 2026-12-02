@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vault Audit</title>
+<meta name="description" content="Check a Bitwarden export for breached and reused passwords without sending your passwords anywhere.">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="index.html">Vault Audit</a>
+  <nav><a href="audit.html">Run an audit</a><a href="#privacy">Privacy</a></nav>
+</div></header>
+<main>
+<section class="hero wrap">
+  <h1>Check your passwords without sharing them.</h1>
+  <p class="lede">Load a Bitwarden export and Vault Audit finds passwords that appear in known breaches and passwords you use more than once. Everything runs in your browser.</p>
+  <p><a class="btn" href="audit.html">Audit my vault</a></p>
+  <div class="hash-demo" aria-label="Example of a SHA-1 hash split into the part sent and the part kept locally">
+    <p class="hash"><span class="sent">5BAA6</span><span class="local">1E4C9B93F3F0682250B6CF8331B7EE68FD8</span></p>
+    <div class="legend"><span class="l-sent">Sent to HIBP (first 5 characters)</span><span class="l-local">Stays in your browser</span></div>
+  </div>
+</section>
+<section class="wrap" id="privacy">
+  <h2>What it checks</h2>
+  <div class="grid">
+    <div class="panel"><h3>Breached passwords</h3><p>Each password is hashed locally and looked up in the Have I Been Pwned Pwned Passwords dataset.</p></div>
+    <div class="panel"><h3>Reused passwords</h3><p>Items that share the exact same password are grouped so you know which accounts to change first.</p></div>
+    <div class="panel"><h3>No backend</h3><p>There is no server, database or analytics. Only the first five characters of each hash leave your device.</p></div>
+  </div>
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li>Export your vault from Bitwarden as unencrypted JSON.</li>
+    <li>Select the file on the audit page.</li>
+    <li>Review which items are found, reused or at risk, then delete the export.</li>
+  </ol>
+  <div class="notice"><strong>Handle the export with care.</strong> A Bitwarden JSON export is unencrypted. Never upload or share it, and delete it when you finish.</div>
+</section>
+</main>
+<footer class="site"><div class="wrap">Vault Audit runs entirely in your browser. A “Not found” result does not prove a password has never been exposed.</div></footer>
+</body>
+</html>
